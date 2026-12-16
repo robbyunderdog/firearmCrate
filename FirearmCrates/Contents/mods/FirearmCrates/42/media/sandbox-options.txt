@@ -1,0 +1,28 @@
+VERSION = 1,
+
+option FirearmCrates.WeightReduction {
+    type        = integer,
+    min         = 0,
+    max         = 90,
+    default     = 25,
+    page        = FirearmCrates,
+    translation = FirearmCrates_WeightReduction,
+}
+
+option FirearmCrates.FirearmsPerCrate {
+    type        = integer,
+    min         = 1,
+    max         = 50,
+    default     = 6,
+    page        = FirearmCrates,
+    translation = FirearmCrates_FirearmsPerCrate,
+}
+
+option FirearmCrates.PackTimePerFirearm {
+    type        = integer,
+    min         = 1,
+    max         = 500,
+    default     = 40,
+    page        = FirearmCrates,
+    translation = FirearmCrates_PackTimePerFirearm,
+}

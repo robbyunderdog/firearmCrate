@@ -1,0 +1,6 @@
+name=Firearm Crates
+id=FirearmCrates
+poster=poster.png
+description=Pack firearms into crates that weigh less than the loose guns (25% by default). Every gun keeps its condition, attachments, magazine, loaded ammo and mod data. Works with vanilla guns, Guns of Marz, Guns of Tien and any other mod that adds ranged weapons.
+versionMin=42.13
+loadModAfter=SWMG,GunsOfMarz,GoMExtensionGunsOfTien,GoMExtensionGunsOfTienPost93,CAExtendedCategories,BetterSortCC

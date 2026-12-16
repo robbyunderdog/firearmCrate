@@ -1,0 +1,29 @@
+module FirearmCrates
+{
+    imports
+    {
+        Base
+    }
+
+    /* Ground model: the vanilla rifle case mesh. The vanilla "RifleCase_Ground" model has no
+       texture of its own (the case gets it from its clothing item), so it is given one here. */
+    model PackedFirearmCrate_Ground
+    {
+        mesh = WorldItems/Clothing/RifleCase_Ground,
+        texture = Clothes/Bag/RifleCase,
+        scale = 0.125,
+    }
+
+    /* A crate of packed firearms. Its real weight and name are set per item
+       from the guns it holds (see FirearmCrates.lua), so Weight here is only
+       a fallback. */
+    item PackedFirearmCrate
+    {
+        DisplayCategory = Weapon,
+        ItemType = base:normal,
+        Weight = 1.0,
+        Icon = RifleCase_HardBlack,
+        WorldStaticModel = PackedFirearmCrate_Ground,
+        Tooltip = Tooltip_FirearmCrates_PackedCrate,
+    }
+}

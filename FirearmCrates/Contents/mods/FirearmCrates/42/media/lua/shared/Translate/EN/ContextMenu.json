@@ -1,0 +1,7 @@
+{
+    "ContextMenu_FirearmCrates_Pack": "Pack %1 Crate",
+    "ContextMenu_FirearmCrates_PackAll": "Pack All Full Crates (%1)",
+    "ContextMenu_FirearmCrates_Unpack": "Unpack Firearm Crate",
+    "ContextMenu_FirearmCrates_UnpackMany": "Unpack %1 Firearm Crates",
+    "ContextMenu_FirearmCrates_PackMany": "Pack %1 %2 Crates"
+}
