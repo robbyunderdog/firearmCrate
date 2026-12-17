@@ -48,20 +48,3 @@ FirearmCrates/                      <- Workshop upload folder
     42/media/lua/client/FirearmCrates/FirearmCratesMenu.lua <- right-click menu + tooltip
     42/media/lua/shared/Translate/EN/*.json
 ```
-
-## Testing locally
-
-`%USERPROFILE%\Zomboid\Workshop\FirearmCrates` is a junction to this folder, so the game always
-sees your latest edits.
-
-1. Launch the game, go to **Mods**, and enable **Firearm Crates**.
-2. Start a save with it enabled (an existing save works too: Load -> More -> Mods).
-3. Run the game with `-debug` (Steam -> Properties -> Launch Options) to get the in-game Lua console
-   and the item spawner. Errors are written to `%USERPROFILE%\Zomboid\console.txt`.
-
-## Publishing to the Steam Workshop
-
-1. Replace `FirearmCrates/preview.png` (256x256) and `42/poster.png` with your own images. They are
-   copies of the template images for now.
-2. In the main menu, open **Workshop -> Create and update items**, pick **FirearmCrates** and
-   follow the steps. The game uploads it and writes the new Workshop ID into `workshop.txt`.
