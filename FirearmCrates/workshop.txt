@@ -1,8 +1,9 @@
 version=1
+id=3857515713
 title=Firearm Crates
 description=Pack your firearms into crates that weigh less than the loose guns, much like boxing up nails or ammo.
 description=
-description=[h2]How it works[/h2]
+description=How it works
 description=[list]
 description=[*] Get 6 of the same gun, right-click one and choose [b]Pack AKM Crate[/b] (for example).
 description=[*] A crate always holds exactly 6 guns of one model (adjustable in sandbox options). No partial or mixed crates.
@@ -16,5 +17,5 @@ description=
 description=[h2]Compatibility[/h2]
 description=Works with any ranged weapon: vanilla, Guns of Marz, Guns of Tien (and Post-93), and other gun mods. Gunworks framework state is preserved.
 description=Guns held in your hands, attached to your hotbar or switched to underbarrel mode can't be packed until you put them away.
-tags=Build 42;Items;Weapons;Realistic
+tags=Build 42;Items;Realistic;Weapons
 visibility=public
