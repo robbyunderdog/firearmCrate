@@ -1,6 +1,6 @@
 {
     "IGUI_FirearmCrates_CrateName": "%1 Crate",
-    "IGUI_FirearmCrates_CrateTooltip": "Loose weight: %1. Contains: %2",
+    "IGUI_FirearmCrates_CrateTooltip": "Loose weight: %1\nContains: %2",
     "IGUI_FirearmCrates_NotFirearm": "Only firearms can be packed.",
     "IGUI_FirearmCrates_Equipped": "Unequip this firearm before packing it.",
     "IGUI_FirearmCrates_Attached": "Take this firearm off your hotbar before packing it.",

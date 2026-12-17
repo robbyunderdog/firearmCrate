@@ -8,10 +8,10 @@ other gun mods. There is no hard-coded gun list.
 ## In game
 
 - A crate holds exactly 6 guns of the same model (e.g. 6 AKMs). There are no partial or mixed crates.
-- Right-click a gun, then **Pack AKM Crate** (or **Pack 2 AKM Crates** when you have 12+). Guns
-  of that model in your main inventory count, and selected guns in a floor crate are picked up.
+- Right-click a gun, then **Pack AKM Crate** to pack one crate, or **Pack All AKM Crates (N)**
+  (shown when you have 12+) to pack as many crates of that model as you can. Guns of that model
+  in your main inventory count, and selected guns in a floor crate are picked up.
   With too few, the option is greyed out and says how many you have.
-- **Pack All Full Crates (N)** packs every model you have 6+ of in your main inventory.
 - Favorited, equipped and hotbar guns are never packed.
 - The packed item is named after the gun, e.g. **AKM Crate**. Right-click it, then **Unpack Firearm Crate**.
 - Hover over a crate to see what's inside.

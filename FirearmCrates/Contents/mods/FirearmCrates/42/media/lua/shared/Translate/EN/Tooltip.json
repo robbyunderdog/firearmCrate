@@ -1,6 +1,6 @@
 {
     "Tooltip_FirearmCrates_PackedCrate": "Firearms packed for storage. Right-click to unpack.",
-    "Tooltip_FirearmCrates_PackOption": "Each crate holds exactly %1 of the same firearm. <LINE> Weight: %2 loose, about %3 packed (-%4%). <LINE> Attachments, ammo, condition and names are kept. Favorited guns are never packed.",
+    "Tooltip_FirearmCrates_PackOption": "Each crate holds exactly %1 of the same firearm. <LINE> Weight: %2 loose, about %3 packed (%4 lighter). <LINE> Attachments, ammo, condition and names are kept. Favorited guns are never packed.",
     "Tooltip_FirearmCrates_UnpackOption": "Puts %1 firearm(s) into your inventory, exactly as they were packed.",
     "Tooltip_FirearmCrates_NeedMore": "A crate needs %1 %2. You have %3 that can be packed. <LINE> Favorited, equipped and hotbar guns don't count."
 }

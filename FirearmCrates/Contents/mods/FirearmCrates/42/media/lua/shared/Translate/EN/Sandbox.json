@@ -1,9 +1,9 @@
 {
     "Sandbox_FirearmCrates": "Firearm Crates",
-    "Sandbox_FirearmCrates_WeightReduction": "Weight Reduction (%)",
+    "Sandbox_FirearmCrates_WeightReduction": "Weight Reduction (percent)",
     "Sandbox_FirearmCrates_WeightReduction_tooltip": "How much lighter a packed crate is than the loose firearms inside it. Crates that are already packed keep their weight until they are repacked.",
     "Sandbox_FirearmCrates_PackTimePerFirearm": "Packing Time per Firearm",
-    "Sandbox_FirearmCrates_PackTimePerFirearm_tooltip": "Time to pack one firearm, in action ticks. Unpacking takes about 60% of this per firearm.",
+    "Sandbox_FirearmCrates_PackTimePerFirearm_tooltip": "Time to pack one firearm, in action ticks. Unpacking takes about 60 percent of this per firearm.",
     "Sandbox_FirearmCrates_FirearmsPerCrate": "Firearms per Crate",
     "Sandbox_FirearmCrates_FirearmsPerCrate_tooltip": "How many firearms of the same type make up one crate. A crate can only be packed when it is full."
 }

@@ -3,6 +3,7 @@ require "TimedActions/ISPackFirearmAction"
 require "TimedActions/ISUnpackFirearmCrateAction"
 require "ISUI/ISInventoryPaneContextMenu"
 require "ISUI/ISToolTipInv"
+require "ISUI/ISInventoryPane"
 
 local FC = FirearmCrates
 local Menu = {}
@@ -47,7 +48,8 @@ end
 --- Works out how many full crates of one gun type can be packed.
 --- selected: guns of that type the player right-clicked (may be in other containers).
 --- Main-inventory guns of the type always count; selected guns elsewhere are picked up.
-local function planForType(playerObj, gunType, selected)
+--- maxCrates: optional cap on how many crates to pack.
+local function planForType(playerObj, gunType, selected, maxCrates)
     local inv = playerObj:getInventory()
     local size = FC.getCrateSize()
     local inInv = FC.findCratable(inv, playerObj, gunType)
@@ -61,6 +63,7 @@ local function planForType(playerObj, gunType, selected)
 
     local available = #inInv + #outside
     local crates = math.floor(available / size)
+    if maxCrates then crates = math.min(crates, maxCrates) end
     local needFromOutside = math.max(0, crates * size - #inInv)
     local transfer = {}
     for i = 1, math.min(needFromOutside, #outside) do transfer[i] = outside[i] end
@@ -80,30 +83,9 @@ local function packTooltipText(loose)
     local packed = loose * (1 - FC.getReduction())
     return getText("Tooltip_FirearmCrates_PackOption",
         tostring(FC.getCrateSize()), fmt(loose), fmt(packed),
-        tostring(math.floor(FC.getReduction() * 100 + 0.5)))
-end
-
---- One plan per gun type in the main inventory that has at least one full crate.
-local function packAllPlans(playerObj)
-    local types, order = {}, {}
-    local items = playerObj:getInventory():getItems()
-    for i = 0, items:size() - 1 do
-        local item = items:get(i)
-        if FC.isCratable(playerObj, item) and not types[item:getFullType()] then
-            types[item:getFullType()] = true
-            order[#order + 1] = item:getFullType()
-        end
-    end
-    local plans, crates, loose = {}, 0, 0
-    for _, gunType in ipairs(order) do
-        local plan = planForType(playerObj, gunType, nil)
-        if plan.crates > 0 then
-            plans[#plans + 1] = plan
-            crates = crates + plan.crates
-            loose = loose + plan.loose
-        end
-    end
-    return plans, crates, loose
+        -- The % sign goes in the value, not the translation text: the game formats the text
+        -- with Java's String.format, where a bare % breaks the whole string.
+        tostring(math.floor(FC.getReduction() * 100 + 0.5)) .. "%")
 end
 
 -------------------------------------------------
@@ -137,34 +119,27 @@ function Menu.onFillInventoryObjectContextMenu(playerNum, context, items)
         end
     end
 
+    -- For each right-clicked gun type: pack one crate, and, if more are possible, pack them all.
     local size = FC.getCrateSize()
-    local offeredCrates = 0
     for _, gunType in ipairs(typeOrder) do
         local name = FC.typeName(gunType)
         local plan = planForType(playerObj, gunType, byType[gunType])
         if plan.crates > 0 then
-            offeredCrates = offeredCrates + plan.crates
-            local label = plan.crates == 1
-                and getText("ContextMenu_FirearmCrates_Pack", name)
-                or getText("ContextMenu_FirearmCrates_PackMany", plan.crates, name)
-            local option = context:addOption(label, playerObj, Menu.packCrates, { plan })
-            addTooltip(option, packTooltipText(plan.loose))
+            local one = planForType(playerObj, gunType, byType[gunType], 1)
+            local option = context:addOption(getText("ContextMenu_FirearmCrates_Pack", name),
+                playerObj, Menu.packCrates, { one })
+            addTooltip(option, packTooltipText(one.loose))
+            if plan.crates > 1 then
+                option = context:addOption(getText("ContextMenu_FirearmCrates_PackMany", plan.crates, name),
+                    playerObj, Menu.packCrates, { plan })
+                addTooltip(option, packTooltipText(plan.loose))
+            end
         else
             local option = context:addOption(getText("ContextMenu_FirearmCrates_Pack", name), nil, nil)
             option.notAvailable = true
             local text = getText("Tooltip_FirearmCrates_NeedMore", size, name, plan.available)
             if blockedReason and #byType[gunType] == 0 then text = getText(blockedReason) end
             addTooltip(option, text)
-        end
-    end
-
-    -- Offer "pack all" when right-clicking a gun or crate and it would pack more than shown above.
-    if #typeOrder > 0 or #crates > 0 then
-        local plans, total, loose = packAllPlans(playerObj)
-        if total > offeredCrates then
-            local option = context:addOption(getText("ContextMenu_FirearmCrates_PackAll", total),
-                playerObj, Menu.packCrates, plans)
-            addTooltip(option, packTooltipText(loose))
         end
     end
 
@@ -193,9 +168,30 @@ local originalRender = ISToolTipInv.render
 function ISToolTipInv:render()
     local item = self.item
     if item and FC.isCrate(item) then
+        pcall(FC.applyName, item)
         pcall(FC.updateTooltip, item)
     end
     return originalRender(self)
+end
+
+-------------------------------------------------
+-- Crate names in inventory and loot lists
+-------------------------------------------------
+
+-- Each player's game names the crates it shows, from the gun data stored in the crate.
+-- In multiplayer the server's name doesn't always reach players, and this also puts the
+-- name in the player's own language. Runs before the list is built and sorted by name.
+local originalRefresh = ISInventoryPane.refreshContainer
+function ISInventoryPane:refreshContainer(...)
+    local container = self.inventory
+    local items = container and container:getItems()
+    if items then
+        for i = 0, items:size() - 1 do
+            local item = items:get(i)
+            if item and FC.isCrate(item) then pcall(FC.applyName, item) end
+        end
+    end
+    return originalRefresh(self, ...)
 end
 
 FirearmCratesMenu = Menu

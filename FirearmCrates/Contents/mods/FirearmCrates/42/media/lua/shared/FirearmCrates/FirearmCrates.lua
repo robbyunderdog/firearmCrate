@@ -452,7 +452,9 @@ end
 function FC.describeContents(entries)
     local counts, order = {}, {}
     for _, e in ipairs(entries) do
-        local name = e.customName or e.name or e.type or "?"
+        -- Look the name up on this machine: a dedicated server has no item translations, so the
+        -- name it saved when packing can be the raw ID (e.g. "MarzGuns.GLOCK17").
+        local name = e.customName or (e.type and FC.typeName(e.type, e.typeName or e.name)) or e.name or "?"
         if not counts[name] then
             counts[name] = 0
             order[#order + 1] = name
@@ -479,6 +481,24 @@ function FC.updateTooltip(crate)
         FC.describeContents(entries)))
 end
 
+--- "AKM Crate", from the first gun in the crate. nil for an empty crate.
+function FC.crateName(crate)
+    local first = FC.getEntries(crate)[1]
+    if not first then return nil end
+    return getText("IGUI_FirearmCrates_CrateName", FC.typeName(first.type, first.typeName or first.name))
+end
+
+--- Names the crate after its contents. Safe to call often: does nothing if already named.
+--- In multiplayer the client calls this on display, because the name the server sets can be
+--- lost or untranslated (the gun data in modData always arrives, so the client rebuilds it).
+function FC.applyName(crate)
+    local name = FC.crateName(crate)
+    if name and crate:getName() ~= name then
+        crate:setName(name)
+        crate:setCustomName(true)
+    end
+end
+
 --- Sets the crate's weight, name and tooltip from its contents. Weight and name are saved.
 function FC.refreshCrate(crate)
     local entries = FC.getEntries(crate)
@@ -486,11 +506,7 @@ function FC.refreshCrate(crate)
     crate:setActualWeight(weight)
     crate:setWeight(weight)
     crate:setCustomWeight(true)
-    local first = entries[1]
-    if first then
-        crate:setName(getText("IGUI_FirearmCrates_CrateName", FC.typeName(first.type, first.typeName or first.name)))
-        crate:setCustomName(true)
-    end
+    FC.applyName(crate)
     FC.updateTooltip(crate)
 end
 
